@@ -2,6 +2,14 @@
 
 ROS 2 Humble pipeline that streams frames from a webcam or video file, detects faces with OpenCV, and publishes both an annotated image and a list of bounding boxes using a custom message.
 
+## Team
+
+| Name | ID |
+|---|---|
+| Youssef Tharwat | 9370 |
+| Logina Alaa | 9318 |
+| Shahd Ahmed | 9369 |
+
 ## Demo video
 
 [▶ Watch the detection demo](docs/demo.webm): face detection running in rqt_image_view, with `/raw_detection` publishing in real time.
