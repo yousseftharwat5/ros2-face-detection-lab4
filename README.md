@@ -2,7 +2,6 @@
 
 ROS 2 Humble pipeline that streams frames from a webcam or video file, detects faces with OpenCV, and publishes both an annotated image and a list of bounding boxes using a custom message.
 
-![Detection result](docs/detection.png)
 
 ## Packages
 
@@ -53,7 +52,6 @@ Each `BBox` includes an estimated `geometry_msgs/Pose` in the camera optical fra
 
 Orientation is not estimated (identity quaternion). The estimated distance is also drawn on the image.
 
-![raw_detection output](docs/raw_detection.png)
 
 ## Requirements
 
