@@ -111,3 +111,7 @@ ros2 topic hz /image_with_detection
   ```bash
   v4l2-ctl -d /dev/video0 -c exposure_dynamic_framerate=0
   ```
+
+## Demo video
+
+[▶ Watch the detection demo](docs/demo.webm): face detection running in rqt_image_view, with `/raw_detection` publishing in real time.
