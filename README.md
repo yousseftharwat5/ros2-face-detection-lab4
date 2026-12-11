@@ -2,6 +2,9 @@
 
 ROS 2 Humble pipeline that streams frames from a webcam or video file, detects faces with OpenCV, and publishes both an annotated image and a list of bounding boxes using a custom message.
 
+## Demo video
+
+[▶ Watch the detection demo](docs/demo.webm): face detection running in rqt_image_view, with `/raw_detection` publishing in real time.
 
 ## Packages
 
@@ -13,8 +16,19 @@ ROS 2 Humble pipeline that streams frames from a webcam or video file, detects f
 ### Custom messages
 
 `BBox.msg`
+~~~
+float64 x
+float64 y
+float64 w
+float64 h
+geometry_msgs/Pose pose
+~~~
 
 `BBoxArray.msg`
+~~~
+std_msgs/Header header
+BBox[] boxes
+~~~
 
 ## Nodes and topics
 
@@ -52,64 +66,66 @@ Each `BBox` includes an estimated `geometry_msgs/Pose` in the camera optical fra
 
 Orientation is not estimated (identity quaternion). The estimated distance is also drawn on the image.
 
-
 ## Requirements
 
-- Ubuntu 22.04 + ROS 2 Humble
+Ubuntu 22.04 + ROS 2 Humble:
 
-```bash
+~~~bash
 sudo apt install -y ros-humble-cv-bridge ros-humble-rqt-image-view \
   ros-humble-rmw-cyclonedds-cpp python3-opencv opencv-data
-```
+~~~
 
 ## Build
 
-```bash
+~~~bash
 mkdir -p ~/lab4_ws && cd ~/lab4_ws
-git clone <this-repo-url> .
+git clone https://github.com/yousseftharwat5/ros2-face-detection-lab4.git .
 source /opt/ros/humble/setup.bash
 colcon build
 source install/setup.bash
-```
+~~~
 
 ## Run
 
 Everything (publisher + detector + viewer) with one command:
-```bash
+
+~~~bash
 ros2 launch face_detection face_detection.launch.py
-```
+~~~
 
 With a video file instead of the webcam:
-```bash
-ros2 launch face_detection face_detection.launch.py source:=/path/to/face.mp4
-```
 
-Without opening the viewer: add `view:=false`.
+~~~bash
+ros2 launch face_detection face_detection.launch.py source:=/path/to/face.mp4
+~~~
+
+Add `view:=false` to skip opening the viewer.
 
 Or run the nodes separately:
-```bash
+
+~~~bash
 ros2 run face_detection image_publisher
 ros2 run face_detection face_detector
 ros2 run rqt_image_view rqt_image_view /image_with_detection
-```
+~~~
 
 Check the detections:
-```bash
+
+~~~bash
 ros2 topic echo /raw_detection
 ros2 topic hz /image_with_detection
-```
+~~~
 
 ## Notes
 
 - **Use Cyclone DDS.** With the default Fast DDS, the ~1 MB image messages stalled (about 0.5 FPS). Cyclone DDS fixed it:
-  ```bash
-  export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-  ```
+
+~~~bash
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+~~~
+
 - The webcam is opened with V4L2 + MJPG at 640x480. In low light, disable the camera's dynamic frame rate:
-  ```bash
-  v4l2-ctl -d /dev/video0 -c exposure_dynamic_framerate=0
-  ```
 
-## Demo video
-
-[▶ Watch the detection demo](docs/demo.webm): face detection running in rqt_image_view, with `/raw_detection` publishing in real time.
+~~~bash
+v4l2-ctl -d /dev/video0 -c exposure_dynamic_framerate=0
+~~~
