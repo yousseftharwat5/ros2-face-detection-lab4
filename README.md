@@ -137,3 +137,10 @@ export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 ~~~bash
 v4l2-ctl -d /dev/video0 -c exposure_dynamic_framerate=0
 ~~~
+
+- **Large-image freezes:** if the stream freezes after a few seconds, raise the network receive buffers (each frame is ~1 MB):
+
+~~~bash
+sudo sysctl -w net.core.rmem_max=2147483647
+export CYCLONEDDS_URI='<CycloneDDS><Domain><Internal><SocketReceiveBufferSize min="10MB"/></Internal></Domain></CycloneDDS>'
+~~~
