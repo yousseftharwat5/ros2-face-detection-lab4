@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, TimerAction
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -22,7 +22,10 @@ def generate_launch_description():
         Node(package='face_detection', executable='face_detector',
              name='face_detector', output='screen'),
 
-        Node(package='rqt_image_view', executable='rqt_image_view',
-             name='viewer', arguments=['/image_with_detection'],
-             condition=IfCondition(view)),
+        # Wait 3 s so DDS discovery finishes before the viewer subscribes
+        TimerAction(period=3.0, actions=[
+            Node(package='rqt_image_view', executable='rqt_image_view',
+                 name='viewer', arguments=['/image_with_detection'],
+                 condition=IfCondition(view)),
+        ]),
     ])
